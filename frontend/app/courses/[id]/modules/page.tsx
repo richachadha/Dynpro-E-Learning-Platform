@@ -209,7 +209,7 @@ export default function CourseModulesPage({ params }: { params: { id: string } }
     setSaving(true)
     try {
       const { coursesApi } = await import('@/lib/api')
-      const module = modules[showContentForm.moduleIndex]
+      const courseModule = modules[showContentForm.moduleIndex]
 
       // Build content_data based on type
       let contentData: any = {}
@@ -241,7 +241,7 @@ export default function CourseModulesPage({ params }: { params: { id: string } }
       }
 
       const payload = {
-        module_id: module.id,
+        module_id: courseModule.id,
         title: contentForm.title,
         description: contentForm.description || null,
         content_type: contentForm.content_type,
@@ -251,7 +251,7 @@ export default function CourseModulesPage({ params }: { params: { id: string } }
         content_data: contentData
       }
 
-      await coursesApi.addContentItem(params.id, module.id!, payload)
+      await coursesApi.addContentItem(params.id, courseModule.id!, payload)
       showToast.success('Content added successfully')
       setShowContentForm(null)
       fetchModules()
